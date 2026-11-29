@@ -33,6 +33,7 @@ jobs:
           test -f astolfo.zip.part1
           test -f astolfo.zip.part2
           cat astolfo.zip.part1 astolfo.zip.part2 > astolfo.zip
+          sed -i 's/\r$//' package.sha256
           grep -Eq '^[a-f0-9]{64}  astolfo\.zip$' package.sha256
           sha256sum --check package.sha256
           unzip -tq astolfo.zip
