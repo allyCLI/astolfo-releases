@@ -1,4 +1,4 @@
-# Справочник API · 1.0.24
+# Справочник API · 1.0.25
 
 [← Lua API](index.md) · [Примеры](examples.md) · [Ограничения](limits.md)
 
@@ -14,6 +14,10 @@
 | `print(...)`, `warn(...)` | Вывод в консоль Scripts |
 | `identifyexecutor()` / `getexecutorname()` | Имя клиента и версия |
 | `getgenv()`, `getrenv()` | Окружение текущей VM |
+| `getfenv([functionOrLevel])` | Окружение Lua-функции; без аргумента или с 0/1 — глобальное окружение VM |
+| `setfenv(fn, env)` | Устанавливает окружение Lua-функции; возвращает fn, не меняя окружения соседних closures |
+| `base64encode(text)` | Стандартный Base64; для совместимости останавливается на первом NUL-байте |
+| `base64decode(text)` | Декодирует Base64 в строку байтов; неверные символы и padding вызывают ошибку |
 | `typeof(value)` | Тип Lua или имя реализованного типа данных |
 | `tick()`, `time()`, `astolfo.time()` | Монотонное время с запуска Windows в секундах; это не Unix timestamp |
 | `getfps()` | FPS оверлея |
@@ -35,6 +39,13 @@
 | `signal:Once(fn)` | Подписка на один вызов |
 | `connection:Disconnect()` | Отключает подписку и отменяет её ожидающие callbacks |
 | `connection.Connected` | Состояние подписки |
+| `getconnections(signal)` | Копия списка живых соединений сигнала этой VM |
+| `neuron_getconnections(signal)` | Алиас getconnections |
+| `firesignal(signal, ...)` | Планирует enabled-подписки сигнала; сохраняет nil в аргументах |
+| `connection:Disable()` / `Enable()` | Временно отключает/включает подписку |
+| `connection:Fire(...)` / `Defer(...)` | Явно планирует свой callback; даже если он disabled, но ещё Connected |
+
+Соединения также содержат `Function`, `Enabled`, `LuaConnection = true`, `ForeignState = false`, `Thread` (последняя запланированная coroutine, до первого вызова может быть nil). Disconnect необратим; Enable не восстанавливает удалённую подписку. Getconnections/firesignal принимают только сигналы, созданные нашей VM, а не произвольные таблицы или сигналы движка Roblox. Эти вызовы работают через планировщик, не синхронно внутри вызывающего кода.
 
 Сигналы:
 
@@ -65,6 +76,7 @@ local HttpService = game:GetService('HttpService')
 | `Part` | `Position`, `Size`, `Velocity`, `AssemblyLinearVelocity` |
 | `UserInputService` | `IsKeyDown(vk)`, `GetMouseLocation()`, события ввода |
 | `HttpService` | `JSONEncode(value)`, `JSONDecode(text)`; HTTP-запросов нет |
+| `HttpService:GenerateGUID([wrapBraces])` | UUID v4; false убирает фигурные скобки |
 
 Общие поля объектов: `Name`, `ClassName`, `Parent`. Общие методы: `GetChildren()`, `GetDescendants()`, `FindFirstChild(name)`, `FindFirstChildOfClass(class)`, `FindFirstChildWhichIsA(class)`, `IsA(class)`, `GetFullName()`, `IsDescendantOf(parent)`.
 
