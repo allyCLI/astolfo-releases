@@ -7,3 +7,5 @@
 Windows x64
 
 </div>
+
+[Lua API documentation](docs/lua-api/index.md) / [Examples](docs/lua-api/examples.md)
