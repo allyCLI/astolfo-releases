@@ -1,0 +1,45 @@
+name: Publish package
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        default: v1.0.8
+permissions:
+  contents: write
+concurrency:
+  group: publish-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Assemble and verify package
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir package
+          cd package
+          gh release download "$TAG" --pattern 'astolfo.zip.part*' --pattern 'package.sha256'
+          test -f astolfo.zip.part1
+          test -f astolfo.zip.part2
+          cat astolfo.zip.part1 astolfo.zip.part2 > astolfo.zip
+          sed -i 's/\r$//' package.sha256
+          grep -Eq '^[a-f0-9]{64}  astolfo\.zip$' package.sha256
+          sha256sum --check package.sha256
+          unzip -tq astolfo.zip
+          cp astolfo.zip astolfo-install.zip
+          gh release upload "$TAG" astolfo.zip astolfo-install.zip --clobber
+          gh release delete-asset "$TAG" astolfo.zip.part1 --yes
+          gh release delete-asset "$TAG" astolfo.zip.part2 --yes
+          gh release delete-asset "$TAG" package.sha256 --yes
+
