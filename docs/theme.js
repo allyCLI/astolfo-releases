@@ -16,22 +16,29 @@
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.7 15.3A8.5 8.5 0 0 1 8.7 3.3 8.5 8.5 0 1 0 20.7 15.3Z"/></svg>';
   }
 
-  function setupTheme() {
-    let saved = null;
+  function getSavedTheme() {
     try {
-      saved = window.localStorage.getItem('astolfo-theme');
+      return window.localStorage.getItem('astolfo-theme');
     } catch (error) {
-      saved = null;
+      return null;
     }
-    root.dataset.theme = saved === 'light' ? 'light' : 'dark';
+  }
 
+  function saveTheme(theme) {
+    try {
+      window.localStorage.setItem('astolfo-theme', theme);
+    } catch (error) {
+      // The selected theme remains active for this session.
+    }
+  }
+
+  function setupTheme() {
+    root.dataset.theme = getSavedTheme() === 'light' ? 'light' : 'dark';
     if (!headerSearch || document.querySelector('#theme-toggle')) return;
 
     const toggle = document.createElement('button');
     toggle.id = 'theme-toggle';
     toggle.type = 'button';
-    toggle.setAttribute('aria-label', 'Switch theme');
-    toggle.setAttribute('aria-pressed', root.dataset.theme === 'light' ? 'true' : 'false');
     headerSearch.insertAdjacentElement('afterend', toggle);
 
     function paint() {
@@ -44,11 +51,7 @@
 
     toggle.addEventListener('click', function () {
       root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      try {
-        window.localStorage.setItem('astolfo-theme', root.dataset.theme);
-      } catch (error) {
-        // Theme still applies for this session when storage is unavailable.
-      }
+      saveTheme(root.dataset.theme);
       paint();
     });
 
@@ -72,23 +75,16 @@
     const intro = content.querySelector('p');
     if (!title || !intro) return;
 
-    content.dataset.decorated = 'true';
-
     const kicker = document.createElement('div');
     kicker.className = 'hero-intro';
-    kicker.innerHTML = '<div class="hero-kicker"><span class="live-dot"></span> Reference / stable</div>';
+    kicker.innerHTML = '<div class="hero-kicker">Astolfo / Lua API</div>';
     content.insertBefore(kicker, title);
     intro.classList.add('hero-subtitle');
-
-    const stats = document.createElement('div');
-    stats.className = 'hero-stats';
-    stats.innerHTML = '<div class="hero-stat"><strong>17</strong><span>API modules</span></div><div class="hero-stat"><strong>2</strong><span>ready examples</span></div><div class="hero-stat"><strong>/</strong><span>quick search</span></div>';
-    intro.insertAdjacentElement('afterend', stats);
 
     const links = document.createElement('div');
     links.className = 'hero-links';
     links.innerHTML = '<a class="hero-link" href="#api-game">Start with game</a><a class="hero-link" href="#api-instance">Explore instances</a><a class="hero-link" href="#examples">View examples</a>';
-    stats.insertAdjacentElement('afterend', links);
+    intro.insertAdjacentElement('afterend', links);
   }
 
   function setPageState() {
@@ -103,7 +99,10 @@
 
     content.querySelectorAll('h2, h3, pre, table, .table').forEach(function (element, index) {
       element.classList.add('reveal');
-      element.style.animationDelay = Math.min(index * 25, 260) + 'ms';
+      element.style.animationDelay = Math.min(index * 18, 180) + 'ms';
+      if (!element.dataset.odId && (element.id || element.tagName === 'H2' || element.tagName === 'H3')) {
+        element.dataset.odId = element.id || 'section-' + index;
+      }
     });
 
     if (results) {
@@ -150,8 +149,7 @@
     mobileMenu.setAttribute('aria-expanded', 'false');
     mobileMenu.addEventListener('click', function () {
       window.requestAnimationFrame(function () {
-        const open = primarySidebar.classList.contains('open');
-        mobileMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenu.setAttribute('aria-expanded', primarySidebar.classList.contains('open') ? 'true' : 'false');
       });
     });
 
