@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/lucide-icons/lucide",
+  "commit": "4bf621064bed45d114ba31435b85760513830d1c",
+  "icons": [
+    "keyboard",
+    "crosshair",
+    "bell",
+    "power",
+    "info",
+    "x",
+    "type",
+    "check",
+    "sliders-horizontal",
+    "settings",
+    "star",
+    "eye",
+    "pointer",
+    "folder-search",
+    "users-round",
+    "chevron-down",
+    "arrow-left",
+    "heart",
+    "ruler",
+    "square-terminal",
+    "shirt"
+  ]
+}

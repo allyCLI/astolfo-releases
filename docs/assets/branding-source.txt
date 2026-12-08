@@ -1,0 +1,4 @@
+Mark: assets/branding/AstolfoWatermarkWithoutBG.png from the user project.
+Wordmark: Caviar Dreams Regular, Lauren Thompson, entire word converted to one vector path.
+Font source: https://github.com/MatthewBooth/npm-font-caviar-dreams
+This is a coherent geometric wordmark, not a verified identification of Primordial's original typeface.
