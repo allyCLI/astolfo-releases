@@ -7,6 +7,8 @@
 body.drawer-open { overflow:hidden; }
 .mobile-toc svg,.drawer-close svg,.mobile-menu svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; }
 @media(max-width:76.1875em) {
+ .md-sidebar--primary,.md-sidebar--primary * { box-sizing:border-box; }
+ [dir=ltr] .md-sidebar--primary { padding:0; }
  [dir=ltr] .md-sidebar--primary { left:0; width:min(19rem,88vw); transform:translateX(-105%); z-index:9; visibility:hidden; }
  [dir=ltr] .md-sidebar--primary.open { transform:translateX(0); visibility:visible; }
  .md-sidebar--primary .md-sidebar__scrollwrap { position:relative; height:100dvh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain; padding-bottom:2rem; }
@@ -16,6 +18,8 @@ body.drawer-open { overflow:hidden; }
  .md-header__inner { gap:.4rem; }
 }
 @media(max-width:59.9375em) {
+ .md-sidebar--secondary,.md-sidebar--secondary * { box-sizing:border-box; }
+ [dir=ltr] .md-sidebar--secondary { padding:0; }
  .mobile-toc { display:grid; place-items:center; width:2rem; height:2rem; flex:0 0 auto; color:#e9e9e9; cursor:pointer; }
  [dir=ltr] .md-sidebar--secondary { display:block; position:fixed; left:auto; right:0; top:0; width:min(19rem,88vw); height:100dvh; background:#232323; transform:translateX(105%); visibility:hidden; z-index:9; box-shadow:0 0 1rem #0008; }
  [dir=ltr] .md-sidebar--secondary.open { transform:translateX(0); visibility:visible; }
@@ -31,3 +35,33 @@ body.drawer-open { overflow:hidden; }
 }
 @media(max-width:360px) { .md-header .md-header__button.md-logo img { width:104px !important; } }
 @media(min-width:60em){.md-sidebar--secondary .drawer-close{display:none}}
+
+/* Own the complete drawer layout; do not inherit Material's checkbox drawer header. */
+@media(max-width:76.1875em) {
+ .md-sidebar--primary .md-nav--primary { padding:0; font-size:14px; line-height:20px; }
+ .md-sidebar--primary .md-nav__title { display:flex; align-items:center; min-height:64px; height:auto; margin:0 0 12px; padding:16px 60px 16px 20px; line-height:24px; font-size:14px; font-weight:700; box-shadow:none; border-bottom:1px solid #ffffff12; }
+ .md-sidebar--primary .md-nav__list { margin:0; padding:0; }
+ .md-sidebar--primary .md-nav__item { margin:0; padding:0; border:0; background:none; }
+ .md-sidebar--primary .md-nav__link { display:flex; align-items:center; min-height:44px; margin:0; padding:10px 20px; line-height:24px; font-size:14px; border:0; box-shadow:none; }
+ .md-sidebar--primary .md-nav__link--active { background:#e2b5c70d; }
+ .md-sidebar--primary .md-nav details { border:0; box-shadow:none; margin:0; padding:0; }
+ .md-sidebar--primary .md-nav details>summary { display:flex; align-items:center; min-height:44px; margin:0; padding:10px 44px 10px 20px; line-height:24px; font-size:14px; border:0; background:none; }
+ .md-sidebar--primary .md-nav details>summary svg { right:20px; top:16px; }
+ .md-sidebar--primary .md-nav details ul { margin:0; padding:0 0 8px 12px; }
+ .md-sidebar .drawer-close { top:10px; right:10px; width:44px; height:44px; padding:10px; z-index:20; color:#e9e9e9; border-radius:3px; background:#151515; }
+ .md-sidebar .drawer-close:hover,.md-sidebar .drawer-close:focus-visible { background:#303030; }
+}
+@media(max-width:59.9375em) {
+ .md-search { height:36px; padding:0; }
+ .md-search__inner { position:relative; inset:auto; width:100%; height:36px; margin:0; padding:0; opacity:1; transform:none; transition:none; }
+ .md-search__form { display:flex; align-items:center; height:36px; margin:0; padding:0; border-radius:24px; }
+ .md-search__input { display:block; position:static; width:100%; min-width:0; height:36px; padding:0 8px 0 30px; font-size:14px; line-height:36px; }
+ .md-search__input::placeholder { color:#b7b7b7; opacity:1; }
+ .md-search__icon { top:8px; left:8px; width:20px; height:20px; margin:0; }
+ .md-search__icon svg { width:20px; height:20px; }
+ .md-sidebar--secondary .md-nav--secondary { padding:0; font-size:14px; line-height:20px; }
+ .md-sidebar--secondary .md-nav__title { display:flex; align-items:center; min-height:64px; height:auto; padding:16px 60px 16px 20px; margin:0 0 12px; font-size:14px; line-height:24px; border-bottom:1px solid #ffffff12; }
+ .md-sidebar--secondary .md-nav__list { padding:0; margin:0; }
+ .md-sidebar--secondary .md-nav__item { margin:0; border:0; }
+ .md-sidebar--secondary .md-nav__link { display:flex; align-items:center; min-height:44px; margin:0; padding:10px 20px; font-size:14px; line-height:24px; }
+}

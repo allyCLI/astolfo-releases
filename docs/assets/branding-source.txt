@@ -1,4 +1,4 @@
 Mark: assets/branding/AstolfoWatermarkWithoutBG.png from the user project.
-Wordmark: Caviar Dreams Regular, Lauren Thompson, entire word converted to one vector path.
-Font source: https://github.com/MatthewBooth/npm-font-caviar-dreams
-This is a coherent geometric wordmark, not a verified identification of Primordial's original typeface.
+Wordmark: Trakya Sans Alt 500 Regular, Bulent Yuksel, entire word converted to one vector path.
+Font source: https://www.myfonts.com/collections/trakya-sans-font-b-lent-y-ksel
+Identified against the original Primordial SVG: matching metrics and outlines within TrueType integer rounding.
