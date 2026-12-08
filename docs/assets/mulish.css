@@ -1,0 +1,28 @@
+@font-face {
+  font-family: 'Mulish';
+  font-style: italic;
+  font-weight: 400;
+  font-display: fallback;
+  src: url(1Ptwg83HX_SGhgqk2hAjQlW_mEuZ0FsSKeOfGZQ_.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 300;
+  font-display: fallback;
+  src: url(1Ptyg83HX_SGhgqO0yLcmjzUAuWexc1R8aevHg.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url(1Ptyg83HX_SGhgqO0yLcmjzUAuWexZNR8aevHg.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url(1Ptyg83HX_SGhgqO0yLcmjzUAuWexXRW8aevHg.ttf) format('truetype');
+}
