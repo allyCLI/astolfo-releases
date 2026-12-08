@@ -65,3 +65,15 @@ body.drawer-open { overflow:hidden; }
  .md-sidebar--secondary .md-nav__item { margin:0; border:0; }
  .md-sidebar--secondary .md-nav__link { display:flex; align-items:center; min-height:44px; margin:0; padding:10px 20px; font-size:14px; line-height:24px; }
 }
+
+/* Match the reference brand prominence and keep mobile search usable. */
+.md-header .md-header__button.md-logo img{width:155px!important;height:48px!important;max-width:none!important}
+@media(max-width:59.9375em){
+ .md-header__inner{flex-wrap:wrap;gap:8px;justify-content:space-between}
+ .md-header .md-header__button.md-logo{margin-right:auto}
+ .md-header .md-header__button.md-logo img{width:155px!important;height:48px!important}
+ .md-search{order:5;flex:1 0 100%;width:100%;height:40px;margin:0}
+ .md-search__inner,.md-search__form,.md-search__input{height:40px;line-height:40px}
+ .md-search__input{font-size:16px;padding-left:36px}
+ .md-search__icon{top:10px;left:10px}
+}
